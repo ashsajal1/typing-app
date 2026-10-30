@@ -87,7 +87,9 @@ export default function TypingTest({
     highErrorChars,
     handleSubmit,
     resetTest,
-    addError
+    addError,
+    recordError,
+    errorDetails
   } = useTypingTest(text, eclipsedTime || Infinity);
 
   // Check if user is on mobile
@@ -123,7 +125,8 @@ export default function TypingTest({
     setTotalKeystrokes,
     setCurrentErrorMap,
     addError,
-    resetTest
+    resetTest,
+    recordError
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -161,6 +164,7 @@ export default function TypingTest({
           wpmHistory={wpmHistory} 
           currentErrorMap={currentErrorMap}
           currentTotalErrors={mistakes}
+          errorDetails={errorDetails}
         />
       </div>
     );

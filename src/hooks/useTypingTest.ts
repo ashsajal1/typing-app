@@ -25,6 +25,7 @@ export function useTypingTest(text: string, eclipsedTime?: number) {
   const [lastTypedPosition, setLastTypedPosition] = useState<number>(-1);
   const [currentErrorMap, setCurrentErrorMap] = useState<Map<string, number>>(new Map());
   const [incorrectNewlinePosition, setIncorrectNewlinePosition] = useState<number>(-1);
+  const [errorDetails, setErrorDetails] = useState<Array<{ expected: string; typed: string; position: number }>>([]);
   const { addError, getHighErrorChars, showHighErrorChars, toggleHighErrorChars } = useErrorStatsStore();
   const highErrorChars = getHighErrorChars();
 
@@ -139,7 +140,12 @@ export function useTypingTest(text: string, eclipsedTime?: number) {
     setLastCorrectPosition(-1);
     setLastTypedPosition(-1);
     setIncorrectNewlinePosition(-1);
+    setErrorDetails([]);
   }, [text]);
+
+  const recordError = useCallback((expected: string, typed: string, position: number) => {
+    setErrorDetails(prev => [...prev, { expected, typed, position }]);
+  }, []);
 
   return {
     userInput,
@@ -173,6 +179,8 @@ export function useTypingTest(text: string, eclipsedTime?: number) {
     highErrorChars,
     handleSubmit,
     resetTest,
-    addError
+    addError,
+    recordError,
+    errorDetails
   };
 } 

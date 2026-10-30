@@ -1,4 +1,4 @@
-import { RepeatIcon, Target, Zap, Clock, TrendingUp } from "lucide-react";
+import { RepeatIcon, Target, Zap, Clock, TrendingUp, AlertTriangle } from "lucide-react";
 import { Line, Pie } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -23,12 +23,13 @@ ChartJS.register(
   ArcElement
 );
 
-export default function Result({ accuracy, wpm, wpmHistory = [], currentErrorMap, currentTotalErrors }: { 
+export default function Result({ accuracy, wpm, wpmHistory = [], currentErrorMap, currentTotalErrors, errorDetails = [] }: { 
     accuracy: number, 
     wpm: number, 
     wpmHistory?: number[],
     currentErrorMap: Map<string, number>,
-    currentTotalErrors: number 
+    currentTotalErrors: number,
+    errorDetails?: Array<{ expected: string; typed: string; position: number }>
 }) {
     let status: string;
     let emoji: string;
@@ -338,6 +339,43 @@ export default function Result({ accuracy, wpm, wpmHistory = [], currentErrorMap
                                 </div>
                             )}
                         </div>
+
+                        {/* Error Comparison - Expected vs Typed */}
+                        {errorDetails && errorDetails.length > 0 && (
+                            <div className="bg-base-content/10 rounded-lg p-4">
+                                <div className="flex items-center gap-2 mb-3">
+                                    <AlertTriangle className="w-5 h-5 text-warning" />
+                                    <h3 className="text-lg font-semibold">Error Details</h3>
+                                </div>
+                                <div className="max-h-64 overflow-y-auto">
+                                    <table className="table table-xs w-full">
+                                        <thead>
+                                            <tr className="text-xs opacity-60">
+                                                <th className="text-left">Position</th>
+                                                <th className="text-left">Expected</th>
+                                                <th className="text-left">Typed</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {errorDetails.slice(0, 20).map((err, idx) => (
+                                                <tr key={idx} className="hover:bg-base-content/5">
+                                                    <td className="font-mono text-sm">{err.position}</td>
+                                                    <td className="font-mono text-success">{err.expected === ' ' ? '␣' : err.expected === '\n' ? '⏎' : err.expected}</td>
+                                                    <td className="font-mono text-error">{err.typed === ' ' ? '␣' : err.typed === '\n' ? '⏎' : err.typed}</td>
+                                                </tr>
+                                            ))}
+                                            {errorDetails.length > 20 && (
+                                                <tr>
+                                                    <td colSpan={3} className="text-center text-xs opacity-60 py-2">
+                                                        ...and {errorDetails.length - 20} more errors
+                                                    </td>
+                                                </tr>
+                                            )}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )}
 
                         {/* Action Buttons */}
                         <div className="flex flex-col gap-2">

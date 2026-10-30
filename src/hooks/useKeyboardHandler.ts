@@ -25,6 +25,7 @@ interface KeyboardHandlerProps {
   setCurrentErrorMap: (map: Map<string, number> | ((prev: Map<string, number>) => Map<string, number>)) => void;
   addError: (key: string) => void;
   resetTest: () => void;
+  recordError: (expected: string, typed: string, position: number) => void;
 }
 
 export function useKeyboardHandler({
@@ -50,7 +51,8 @@ export function useKeyboardHandler({
   setTotalKeystrokes,
   setCurrentErrorMap,
   addError,
-  resetTest
+  resetTest,
+  recordError
 }: KeyboardHandlerProps) {
   const handleKeyDown = useCallback((event: KeyboardEvent) => {
     if (isMobile) return;
@@ -205,6 +207,7 @@ export function useKeyboardHandler({
           setHasMistake(true);
           setShowMistakeAlert(true);
           setTimeout(() => setShowMistakeAlert(false), 2000);
+          recordError(expectedChar, event.key, newInput.length - 1);
           
           setCurrentErrorMap(prev => {
             const newMap = new Map(prev);
@@ -228,6 +231,7 @@ export function useKeyboardHandler({
           setHasMistake(true);
           setShowMistakeAlert(true);
           setTimeout(() => setShowMistakeAlert(false), 2000);
+          recordError(expectedChar, event.key, newInput.length - 1);
           
           setCurrentErrorMap(prev => {
             const newMap = new Map(prev);
@@ -267,7 +271,8 @@ export function useKeyboardHandler({
     setTotalKeystrokes,
     setCurrentErrorMap,
     addError,
-    resetTest
+    resetTest,
+    recordError
   ]);
 
   useEffect(() => {
