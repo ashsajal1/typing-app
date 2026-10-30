@@ -28,23 +28,24 @@ const ModeToggle = () => {
         {currentTheme === "dark" ? <SunIcon /> : <MoonIcon />}
       </button>
       
-      <div className="dropdown dropdown-end">
-        <button className="btn btn-ghost btn-circle" title="Select theme">
+      <div className="dropdown dropdown-end relative" tabIndex={0} role="menu">
+        <button className="btn btn-ghost btn-circle" title="Select theme" aria-haspopup="true" aria-expanded="false">
           <PaletteIcon />
         </button>
-        <ul className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52 max-h-96 overflow-y-auto">
+        <ul className="dropdown-content menu p-2 shadow-lg bg-base-100 rounded-box w-52 max-h-96 overflow-y-auto z-50 mt-1 min-w-[12rem]">
           {themes.map((theme) => (
-            <li key={theme}>
+            <li key={theme} role="none">
               <button
                 onClick={() => {
                   document.documentElement.setAttribute('data-theme', theme);
                   setTheme(theme);
                 }}
-                className={`flex items-center gap-2 ${currentTheme === theme ? 'active' : ''}`}
+                role="menuitem"
+                className={`flex items-center gap-2 w-full px-3 py-2 rounded-lg ${currentTheme === theme ? 'bg-primary/10 text-primary' : 'hover:bg-base-200'}`}
               >
-                <span className="capitalize">{theme}</span>
+                <span className="capitalize truncate">{theme}</span>
                 {currentTheme === theme && (
-                  <span className="ml-auto">✓</span>
+                  <span className="ml-auto text-primary">✓</span>
                 )}
               </button>
             </li>
