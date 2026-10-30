@@ -1,3 +1,5 @@
+import { Link } from '@tanstack/react-router';
+import { HomeIcon } from 'lucide-react';
 import { useKeyboardStore } from '../store/keyboardStore';
 interface ControlsDisplayProps {
   showHighErrorChars: boolean;
@@ -44,6 +46,10 @@ export default function ControlsDisplay({
         </label>
       </div>
       <div className="flex gap-2">
+        <Link to="/" className="btn btn-ghost gap-2 hover:bg-base-300" title="Go Home" aria-label="Go Home">
+          <HomeIcon className="h-5 w-5" />
+          <span className="hidden sm:inline">Home</span>
+        </Link>
         <button
           onClick={onReset}
           className="btn btn-outline btn-success group transition-all duration-300 hover:scale-105"
