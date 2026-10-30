@@ -5,7 +5,6 @@ import ControlsDisplay from "./ControlsDisplay";
 import FingerGuide from "./FingerGuide";
 import CommandPalette from "./CommandPalette";
 import MobileInput from "./MobileInput";
-import MistakeAlert from "./MistakeAlert";
 import { useTypingTest } from "../hooks/useTypingTest";
 import { useKeyboardHandler } from "../hooks/useKeyboardHandler";
 import { usePressedKeys } from "../hooks/usePressedKeys";
@@ -72,7 +71,6 @@ export default function TypingTest({
     setTotalKeystrokes,
     hasMistake,
     setHasMistake,
-    showMistakeAlert,
     setShowMistakeAlert,
     lastCorrectPosition,
     setLastCorrectPosition,
@@ -172,11 +170,6 @@ export default function TypingTest({
 
   return (
     <section className="p-2 flex flex-col gap-3">
-      <MistakeAlert 
-        show={showMistakeAlert}
-        incorrectNewlinePosition={incorrectNewlinePosition}
-      />
-
       <CommandPalette
         showCommandPalette={showCommandPalette}
         commandSearch={commandSearch}
