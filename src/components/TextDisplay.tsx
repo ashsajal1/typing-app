@@ -4,7 +4,6 @@ import { flattenText } from '../lib/typingText';
 interface TextDisplayProps {
   parsedText: { text: string; translation?: string }[];
   userInput: string;
-  isStarted: boolean;
   showHighErrorChars: boolean;
   highErrorChars: string[];
   incorrectNewlinePosition: number | null;
@@ -18,7 +17,6 @@ interface TextDisplayProps {
 export default function TextDisplay({
   parsedText,
   userInput,
-  isStarted,
   showHighErrorChars,
   highErrorChars,
   incorrectNewlinePosition,
@@ -61,29 +59,6 @@ export default function TextDisplay({
         className="relative overflow-x-hidden overflow-y-hidden rounded-lg border border-base-300 bg-base-100 px-3 py-5 scroll-smooth"
         style={{ scrollbarWidth: 'none' }}
       >
-        {/* Display a guidance message when not started */}
-        {!isStarted && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-base-200/60 backdrop-blur-[1px]">
-            <div className="space-y-4 text-center">
-              <p className="text-2xl font-medium text-primary">Start typing to begin the test</p>
-              <div className="flex items-center justify-center gap-2 text-base-content/70">
-                <kbd className="kbd kbd-sm bg-base-300 text-base-content">⌨️</kbd>
-                <span>Press any key to start</span>
-              </div>
-              <div className="flex items-center justify-center gap-4 text-sm text-base-content/60">
-                <div className="flex items-center gap-1">
-                  <kbd className="kbd kbd-xs bg-base-300 text-base-content">Esc</kbd>
-                  <span>Reset</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <kbd className="kbd kbd-xs bg-base-300 text-base-content">Enter</kbd>
-                  <span>Finish</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
         <p className="whitespace-pre font-mono text-xl leading-relaxed md:text-2xl">
           {chars.map(({ char, index, wordStart, wordEnd }) => {
             const typedChar = userInput[index];

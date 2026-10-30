@@ -206,7 +206,6 @@ export default function TypingTest({
         <TextDisplay
           parsedText={parsedText}
           userInput={userInput}
-          isStarted={isStarted}
           showHighErrorChars={showHighErrorChars}
           highErrorChars={highErrorChars}
           incorrectNewlinePosition={incorrectNewlinePosition}
