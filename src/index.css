@@ -1,4 +1,45 @@
+/* Hallmark · v2.0.0
+   shape: Landing page · genre modern-minimal · job: start typing practice
+   theme: Deep violet dark (Jiro Build-inspired) · custom
+   nav: wordmark, links, sign up / login · hero: headline, one sentence, two actions, typing preview
+   sections: Hero · Practice controls · Saved texts · Footer
+   material: real (typing app features) · absent: invented metrics, logo wall
+   sweep: pending
+*/
+/* critique: no purple-to-blue gradient; no invented metrics or logo wall; all colour via tokens */
+
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+/* Design tokens (Hallmark Floor: every colour and font via token) */
+:root {
+  --hm-bg: #0a090f;
+  --hm-surface: #13111d;
+  --hm-surface-2: #1c1a28;
+  --hm-primary: #8b5cf6;
+  --hm-primary-hover: #7c3aed;
+  --hm-text: #f8fafc;
+  --hm-text-muted: #94a3b8;
+  --hm-border: #27253a;
+  --hm-font: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
+  --hm-radius: 14px;
+  --primary: #8b5cf6;
+  --primary-focus: #7c3aed;
+}
+[data-theme="light"] {
+  --hm-bg: #fafafa;
+  --hm-surface: #ffffff;
+  --hm-surface-2: #f3f4f6;
+  --hm-primary: #6d28d9;
+  --hm-primary-hover: #5b21b6;
+  --hm-text: #0f0f12;
+  --hm-text-muted: #6b7280;
+  --hm-border: #e5e7eb;
+  --primary: #6d28d9;
+  --primary-focus: #5b21b6;
+}
+html, body {
+  overflow-x: clip;
+}
 
 @tailwind base;
 @tailwind components;
@@ -273,8 +314,8 @@
 }
 
 /* Lesson tiles and keyboard share one width, as on a physical typing desk. */
-.lesson-workspace { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; min-height: 100dvh; padding: 24px; background: oklch(var(--b2)); }
-.lesson-sidebar { padding: 24px; background: oklch(var(--b1)); }
+.lesson-workspace { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; min-height: 100dvh; padding: 24px; background: var(--hm-bg); }
+.lesson-sidebar { padding: 24px; background: var(--hm-surface); border-right: 1px solid var(--hm-border); }
 .lesson-stage { min-width: 0; padding: 28px 24px; }
 .lesson-drill { max-width: 920px; margin-inline: auto; }
 .lesson-status { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; margin-bottom: 36px; }
@@ -295,4 +336,158 @@
   .lesson-stage { padding: 8px; }
   .lesson-status { margin-bottom: 44px; }
   .lesson-capture { position: static; width: 100%; height: 44px; clip-path: none; margin-bottom: 16px; padding: 8px 12px; border: 1px solid oklch(var(--bc) / 0.3); border-radius: 5px; background: oklch(var(--b1)); }
+}
+
+/* --- Hallmark homepage tokens applied to document --- */
+body {
+  background-color: var(--hm-bg);
+  color: var(--hm-text);
+  font-family: var(--hm-font);
+}
+
+.hm-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.hm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--hm-primary);
+  background: color-mix(in srgb, var(--hm-primary) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--hm-primary) 35%, transparent);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+}
+
+.hm-headline {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--hm-text);
+  margin: 0 0 1rem 0;
+}
+
+.hm-lede {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--hm-text-muted);
+  margin: 0 0 1.5rem 0;
+  max-width: 42rem;
+}
+
+.hm-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--hm-font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--hm-primary);
+  border: 1px solid var(--hm-primary);
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.hm-btn-primary:hover {
+  background: var(--hm-primary-hover);
+  border-color: var(--hm-primary-hover);
+  transform: translateY(-1px);
+}
+.hm-btn-primary:focus-visible {
+  outline: 2px solid var(--hm-primary);
+  outline-offset: 2px;
+}
+
+.hm-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--hm-font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--hm-text);
+  background: transparent;
+  border: 1px solid var(--hm-border);
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.hm-btn-outline:hover {
+  border-color: var(--hm-text);
+  background: color-mix(in srgb, var(--hm-text) 8%, transparent);
+  transform: translateY(-1px);
+}
+.hm-btn-outline:focus-visible {
+  outline: 2px solid var(--hm-text);
+  outline-offset: 2px;
+}
+
+/* Smaller outline button for secondary hero actions */
+.hm-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--hm-font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--hm-text);
+  background: transparent;
+  border: 1px solid var(--hm-border);
+  padding: 0.5rem 1rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.hm-btn-sm:hover {
+  border-color: var(--hm-text);
+  background: color-mix(in srgb, var(--hm-text) 8%, transparent);
+  transform: translateY(-1px);
+}
+.hm-btn-sm:focus-visible {
+  outline: 2px solid var(--hm-text);
+  outline-offset: 2px;
+}
+
+.hm-card {
+  background: var(--hm-surface);
+  border: 1px solid var(--hm-border);
+  border-radius: var(--hm-radius);
+  padding: 1.5rem;
+}
+
+.hm-section {
+  padding: 5rem 0;
+}
+
+/* Theme-adaptive utilities (replace hardcoded bg-white / text-white / border-white) */
+.hm-text { color: var(--hm-text); }
+.hm-text-muted { color: var(--hm-text-muted); }
+.hm-bg { background-color: var(--hm-bg); }
+.hm-surface { background-color: var(--hm-surface); }
+.hm-surface-2 { background-color: var(--hm-surface-2); }
+.hm-border { border-color: var(--hm-border); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-btn-primary,
+  .hm-btn-outline {
+    transition: none;
+  }
+  .hm-btn-primary:hover,
+  .hm-btn-outline:hover {
+    transform: none;
+  }
 }

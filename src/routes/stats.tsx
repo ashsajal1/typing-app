@@ -19,13 +19,13 @@ export const Route = createFileRoute('/stats')({
 
 function StatsComponent() {
   return (
-    <div className="min-h-screen w-screen overflow-hidden bg-base-100 flex items-start justify-center pt-8 relative">
+    <div className="min-h-screen w-screen overflow-hidden hm-surface flex items-start justify-center pt-12 relative">
       <div className="w-full max-w-6xl px-6 relative z-10">
-        <div className="text-center mb-6">
-          <h1 className="text-3xl font-bold text-base-content mb-2">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold hm-text mb-2">
             Your Typing Statistics
           </h1>
-          <p className="text-base-content/70">
+          <p className="hm-text-muted">
             Track your progress and improvement over time
           </p>
         </div>
@@ -35,16 +35,16 @@ function StatsComponent() {
           <GlobalStats />
 
           {/* Navigation Buttons */}
-          <div className="flex items-center gap-2 pt-4 border-t border-base-300">
+          <div className="flex items-center gap-2 pt-6 border-t hm-border">
             <button
               onClick={() => history.back()}
-              className="btn btn-primary btn-outline"
+              className="hm-btn-outline"
             >
               <ArrowLeft className="h-5 w-5" />
               Back
             </button>
             <Link to="/">
-              <button className="btn btn-primary btn-outline">
+              <button className="hm-btn-outline">
                 <HomeIcon className="h-5 w-5" />
                 Go Home
               </button>

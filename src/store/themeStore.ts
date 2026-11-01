@@ -76,6 +76,11 @@ export const themes: Theme[] = [
   "silk"
 ];
 
+// Apply the default theme attribute so daisyUI and custom tokens match on first load
+if (typeof document !== "undefined") {
+  document.documentElement.setAttribute("data-theme", "dark");
+}
+
 interface ThemeState {
   currentTheme: Theme;
   setTheme: (theme: Theme) => void;
@@ -85,7 +90,7 @@ interface ThemeState {
 const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
-      currentTheme: "light",
+      currentTheme: "dark",
       setTheme: (theme: Theme) => {
         document.documentElement.setAttribute("data-theme", theme);
         set({ currentTheme: theme });

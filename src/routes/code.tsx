@@ -52,13 +52,13 @@ print(result)  # Output: 15`,
   }
 
   return (
-    <div className="container mx-auto p-4">
-      <div className="max-w-4xl mx-auto space-y-4">
+    <div className="min-h-screen w-screen overflow-hidden hm-surface pt-12 relative">
+      <div className="w-full max-w-4xl mx-auto px-6 space-y-6 relative z-10">
         <div className="flex gap-4">
           <select 
             value={selectedLanguage}
             onChange={(e) => setSelectedLanguage(e.target.value)}
-            className="select select-bordered"
+            className="select select-bordered w-full hm-surface-2 hm-border hm-text"
           >
             <option value="javascript">JavaScript</option>
             <option value="python">Python</option>
@@ -67,7 +67,7 @@ print(result)  # Output: 15`,
           <select
             value={selectedTime}
             onChange={(e) => setSelectedTime(Number(e.target.value))}
-            className="select select-bordered"
+            className="select select-bordered w-full hm-surface-2 hm-border hm-text"
           >
             <option value={30}>30 seconds</option>
             <option value={60}>1 minute</option>

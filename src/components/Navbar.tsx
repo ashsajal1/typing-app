@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import ModeToggle from "./ModeToggle";
-import { Bookmark, BarChart2, Keyboard, BookOpen } from "lucide-react";
+import { Keyboard, BookOpen, Monitor } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 
@@ -8,25 +8,37 @@ export default function Navbar() {
   const { t } = useTranslation();
 
   return (
-    <nav className="flex items-center bg-base-200 border-b border-base-300 justify-between p-4 shadow-md">
-      <Link to="/" className="text-primary flex items-center gap-2 hover:opacity-80 transition-opacity">
-        <Keyboard size={20} strokeWidth={1.3} />
-        <span className="font-medium">{t('common.practice')}</span>
-      </Link>
-      <div className="flex items-center gap-2">
-        <Link to="/lessons" className="btn btn-ghost gap-2" aria-label="Typing lessons">
-          <BookOpen size={20} strokeWidth={1.3} /><span className="hidden sm:inline">Lessons</span>
+    <nav className="border-b hm-border hm-surface backdrop-blur-md">
+      <div className="hm-container flex items-center justify-between h-16 px-6">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Home">
+          <Keyboard size={20} strokeWidth={1.3} />
+          <span className="font-bold tracking-tight text-lg">{t('common.practice')}</span>
         </Link>
-        <Link to="/stats" className="btn btn-ghost gap-2 hover:bg-base-300">
-          <BarChart2 size={20} strokeWidth={1.3} /> 
-          <span className="hidden sm:inline">{t('common.statistics')}</span>
-        </Link>
-        <Link to="/saved-text" className="btn btn-ghost gap-2 hover:bg-base-300">
-          <Bookmark size={20} strokeWidth={1.3} /> 
-          <span className="hidden sm:inline">{t('common.savedText')}</span>
-        </Link>
-        <ModeToggle />
-        <LanguageSwitcher />
+        <div className="hidden md:flex items-center gap-5">
+          <Link to="/" className="text-sm font-medium hm-text hover:hm-text transition-colors">
+            Practice
+          </Link>
+          <Link to="/lessons" className="text-sm font-medium hm-text hover:hm-text transition-colors">
+            Lessons
+          </Link>
+          <Link to="/stats" className="text-sm font-medium hm-text hover:hm-text transition-colors">
+            Statistics
+          </Link>
+          <Link to="/code" className="text-sm font-medium hm-text hover:hm-text transition-colors">
+            Code
+          </Link>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link to="/lessons" className="hm-btn-outline hidden sm:inline-block flex items-center whitespace-nowrap">
+            <BookOpen size={16} strokeWidth={1.3} />
+            <span className="ml-1.5">Lessons</span>
+          </Link>
+          <ModeToggle />
+          <LanguageSwitcher />
+          <button className="md:hidden p-2 hm-text-muted hover:hm-text transition-colors" aria-label="Open menu">
+            <Monitor size={20} strokeWidth={1.3} />
+          </button>
+        </div>
       </div>
     </nav>
   );

@@ -206,7 +206,7 @@ export default function GlobalStats() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="card bg-base-100 shadow-xl"
+        className="card hm-surface border hm-border shadow-xl"
       >
         <div className="card-body">
           <div className="flex justify-between items-center">
@@ -235,7 +235,7 @@ export default function GlobalStats() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <motion.div 
                   whileHover={{ scale: 1.02 }}
-                  className="card bg-base-200"
+                  className="card hm-surface-2 border hm-border"
                 >
                   <div className="card-body">
                     <h3 className="card-title text-lg">
@@ -264,7 +264,7 @@ export default function GlobalStats() {
 
                 <motion.div 
                   whileHover={{ scale: 1.02 }}
-                  className="card bg-base-200"
+                  className="card hm-surface-2 border hm-border"
                 >
                   <div className="card-body">
                     <h3 className="card-title text-lg">
@@ -289,7 +289,7 @@ export default function GlobalStats() {
                 </motion.div>
               </div>
 
-              <div className="card bg-base-200">
+              <div className="card hm-surface-2 border hm-border">
                 <div className="card-body">
                   <div className="flex justify-between items-center mb-4">
                     <h3 className="card-title text-lg">
@@ -321,7 +321,7 @@ export default function GlobalStats() {
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: 20 }}
                           transition={{ duration: 0.2, delay: index * 0.1 }}
-                          className="card bg-base-100 hover:shadow-md transition-all duration-300"
+                          className="card hm-surface border hm-border hover:shadow-md transition-all duration-300"
                         >
                           <div className="card-body p-3 flex-row justify-between items-center">
                             <span className="font-mono text-lg">{key}</span>
@@ -343,7 +343,7 @@ export default function GlobalStats() {
                     <Info className="w-4 h-4 text-info" />
                     Error Analysis
                   </h3>
-                  <div className="card bg-base-200">
+                  <div className="card hm-surface-2 border hm-border">
                     <div className="card-body">
                       <p className="text-base-content/70">
                         This data shows your most common typing errors across all practice sessions.

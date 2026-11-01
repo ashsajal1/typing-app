@@ -144,23 +144,25 @@ function RouteComponent() {
   );
 
   return (
-    <div className="p-2">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-4">
+    <div className="min-h-screen w-screen overflow-hidden hm-surface pt-12 px-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
         <div className="flex items-center gap-3">
-          <h1 className="text-3xl font-bold">Custom Text</h1>
+          <h1 className="text-3xl font-bold hm-text">Custom Text</h1>
           <Link to="/custom-text">
-            <button className="btn btn-sm btn-success">Create</button>
+            <button className="hm-btn-outline gap-3">
+              Create
+            </button>
           </Link>
           <div className="flex gap-2">
             <button 
               onClick={exportToJSON}
-              className="btn btn-sm btn-outline gap-2"
+              className="hm-btn-outline gap-3"
               disabled={existingData.length === 0}
             >
               <Download className="w-4 h-4" />
               <span className="hidden sm:inline">Export JSON</span>
             </button>
-            <label className="btn btn-sm btn-outline gap-2 cursor-pointer">
+            <label className="hm-btn-outline gap-3 cursor-pointer">
               <Upload className="w-4 h-4" />
               <span className="hidden sm:inline">Import JSON</span>
               <input
@@ -172,8 +174,9 @@ function RouteComponent() {
             </label>
             <button 
               onClick={() => setShowResetConfirm(true)}
-              className="btn btn-sm btn-error gap-2"
+              className="hm-btn-outline gap-3"
               disabled={existingData.length === 0}
+              style={{ borderColor: '#ef4444', color: '#ef4444' }}
             >
               <RefreshCw className="w-4 h-4" />
               <span className="hidden sm:inline">Reset</span>
@@ -182,7 +185,7 @@ function RouteComponent() {
         </div>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
           <select 
-            className="select select-bordered w-full sm:w-48"
+            className="select select-bordered w-full sm:w-48 hm-surface-2 hm-border hm-text"
             value={selectedType}
             onChange={(e) => setSelectedType(e.target.value as TextType)}
           >
@@ -194,29 +197,29 @@ function RouteComponent() {
             <option value="others">Others</option>
           </select>
           <Link to="/guide" className="w-full sm:w-auto">
-            <button className="btn btn-outline btn-success gap-2 w-full">
+            <button className="hm-btn-outline gap-3 w-full">
               <BookOpen className="w-4 h-4" />
               View Guide
             </button>
           </Link>
         </div>
       </div>
-      <div className="grid gird-cols-1 md:grid-cols-2 gap-4 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
         {filteredData.map((data) => (
           <div
-            className="flex flex-col justify-between items-center w-full shadow p-3 gap-2 border border-base-200 rounded"
+            className="hm-card p-4 gap-2 border hm-border rounded-xl"
             key={data.id}
           >
             <div className="w-full">
-              <div className="flex items-center justify-between py-4">
+              <div className="flex items-center justify-between py-3">
                 <div className="flex flex-col gap-1">
-                  <p className="card-title">{data.label.slice(0, 50)}...</p>
-                  <span className={`badge ${
-                    !data.type || data.type === 'paragraph' ? 'badge-primary' :
-                    data.type === 'composition' ? 'badge-secondary' :
-                    data.type === 'formal-letter' ? 'badge-accent' :
-                    data.type === 'informal-letter' ? 'badge-info' :
-                    'badge-ghost'
+                  <p className="font-bold hm-text truncate">{data.label.slice(0, 50)}...</p>
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border hm-border ${
+                    !data.type || data.type === 'paragraph' ? 'bg-primary/10 text-primary border-primary/20' :
+                    data.type === 'composition' ? 'bg-emerald/10 text-emerald-400 border-emerald/20' :
+                    data.type === 'formal-letter' ? 'bg-orange/10 text-orange-400 border-orange/20' :
+                    data.type === 'informal-letter' ? 'bg-blue/10 text-blue-400 border-blue/20' :
+                    'hm-surface-2 hm-text-muted hm-border'
                   }`}>
                     {!data.type ? 'Others' :
                      data.type === 'formal-letter' ? 'Formal Letter' :
@@ -228,10 +231,11 @@ function RouteComponent() {
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor="my_modal_6"
-                    className="btn btn-error btn-sm"
+                    className="hm-btn-outline text-xs px-3 py-1.5"
+                    style={{ borderColor: '#ef4444', color: '#ef4444' }}
                     onClick={() => setItemToDelete(data.id)}
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-3 h-3" />
                   </label>
 
                   {/* Show dialog here */}
@@ -241,19 +245,20 @@ function RouteComponent() {
                     className="modal-toggle"
                   />
                   <div className="modal" role="dialog">
-                    <div className="modal-box">
-                      <h3 className="text-lg font-bold">Confirm Delete!</h3>
-                      <p className="py-4">
+                    <div className="modal-box hm-surface-2 border hm-border rounded-xl">
+                      <h3 className="text-lg font-bold hm-text mb-2">Confirm Delete!</h3>
+                      <p className="py-4 hm-text">
                         Are you sure you want to delete this text?
                       </p>
                       <div className="modal-action">
-                        <label htmlFor="my_modal_6" className="btn">
+                        <label htmlFor="my_modal_6" className="hm-btn-outline text-xs">
                           Cancel
                         </label>
                         <label
                           onClick={deleteData}
                           htmlFor="my_modal_6"
-                          className="btn btn-error"
+                          className="hm-btn-outline text-xs"
+                          style={{ borderColor: '#ef4444', color: '#ef4444' }}
                         >
                           Yes, delete
                         </label>
@@ -266,7 +271,7 @@ function RouteComponent() {
                   </div>
                   <label
                     htmlFor="my_modal_7"
-                    className="btn btn-sm"
+                    className="hm-btn-outline text-xs p-1.5"
                     onClick={() => {
                       setItemToEdit(data.id);
                       setEditText(data.text);
@@ -274,16 +279,16 @@ function RouteComponent() {
                       setEditLabel(data.label);
                     }}
                   >
-                    <Pencil className="w-4 h-4" />
+                    <Pencil className="w-3 h-3" />
                   </label>
                 </div>
               </div>
-              <p className="font-light text-sm">{data.text.slice(0, 150)}...</p>
+              <p className="font-light text-sm hm-text-muted">{data.text.slice(0, 150)}...</p>
             </div>
             <div className="flex w-full items-center justify-between gap-2">
               <Link
                 to="/practice"
-                className="w-full btn"
+                className="hm-btn-primary w-full gap-2 text-center"
                 search={{ 
                   savedTextId: parseInt(data.id),
                   eclipsedTime: 0,
@@ -301,23 +306,23 @@ function RouteComponent() {
 
       {itemToEdit && (
         <div className="modal" role="dialog">
-          <div className="modal-box">
-            <h3 className="text-lg font-bold">Edit Text</h3>
+          <div className="modal-box hm-surface-2 border hm-border rounded-xl p-6">
+            <h3 className="text-lg font-bold hm-text mb-4">Edit Text</h3>
             <div className="flex flex-col gap-4">
               <div>
-                <h4 className="label">Title</h4>
+                <label className="block text-sm font-medium hm-text mb-2">Title</label>
                 <input
                   type="text"
-                  className="input input-bordered w-full"
+                  className="input input-bordered w-full hm-surface-2 hm-border hm-text"
                   value={editLabel}
                   onChange={(e) => setEditLabel(e.target.value)}
                   placeholder="Enter title for your text"
                 />
               </div>
               <div>
-                <h4 className="label">Text Type</h4>
+                <label className="block text-sm font-medium hm-text mb-2">Text Type</label>
                 <select 
-                  className="select select-bordered w-full"
+                  className="select select-bordered w-full hm-surface-2 hm-border hm-text"
                   value={editType}
                   onChange={(e) => setEditType(e.target.value as TextType)}
                 >
@@ -329,19 +334,19 @@ function RouteComponent() {
                 </select>
               </div>
               <div>
-                <h4 className="label">Text Content</h4>
+                <label className="block text-sm font-medium hm-text mb-2">Text Content</label>
                 <textarea
-                  className="textarea h-96 textarea-bordered w-full"
+                  className="textarea h-96 textarea-bordered w-full hm-surface-2 hm-border hm-text"
                   value={editText}
                   onChange={(e) => setEditText(e.target.value)}
                 />
               </div>
             </div>
-            <div className="modal-action">
-              <button className="btn" onClick={() => setItemToEdit(null)}>
+            <div className="modal-action flex justify-end gap-2 pt-4">
+              <button className="hm-btn-outline gap-2" onClick={() => setItemToEdit(null)}>
                 Cancel
               </button>
-              <button className="btn btn-success" onClick={editData}>
+              <button className="hm-btn-primary gap-2" onClick={editData}>
                 Save
               </button>
             </div>
@@ -361,21 +366,22 @@ function RouteComponent() {
         onChange={(e) => setShowResetConfirm(e.target.checked)}
       />
       <div className="modal" role="dialog">
-        <div className="modal-box">
-          <h3 className="text-lg font-bold">Reset All Texts</h3>
-          <p className="py-4">
+        <div className="modal-box hm-surface-2 border hm-border rounded-xl p-6">
+          <h3 className="text-lg font-bold hm-text mb-2">Reset All Texts</h3>
+          <p className="py-4 hm-text">
             Are you sure you want to delete all saved texts? This action cannot be undone.
           </p>
-          <div className="modal-action">
+          <div className="modal-action flex justify-end gap-2 pt-4">
             <button 
-              className="btn"
+              className="hm-btn-outline gap-2"
               onClick={() => setShowResetConfirm(false)}
             >
               Cancel
             </button>
             <button
               onClick={handleReset}
-              className="btn btn-error"
+              className="hm-btn-outline gap-2"
+              style={{ borderColor: '#ef4444', color: '#ef4444' }}
             >
               Yes, Reset All
             </button>

@@ -191,10 +191,10 @@ function RouteComponent() {
   };
 
   return (
-    <div className="w-full p-2">
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-3xl font-bold">Create Custom Text</h1>
-        <div className="flex gap-2">
+    <div className="min-h-screen w-screen overflow-hidden hm-surface pt-12 px-6">
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-3xl font-bold hm-text">Create Custom Text</h1>
+        <div className="flex gap-3">
           <input
             type="file"
             accept=".json"
@@ -204,22 +204,20 @@ function RouteComponent() {
           />
           <button 
             onClick={() => fileInputRef.current?.click()}
-            className="btn btn-outline gap-2"
+            className="hm-btn-outline gap-3"
           >
             <Upload className="w-4 h-4" />
             Import JSON
           </button>
-          <Link to="/guide">
-            <button className="btn btn-outline btn-success gap-2">
-              <BookOpen className="w-4 h-4" />
-              View Guide
-            </button>
+          <Link to="/guide" className="hm-btn-primary gap-3">
+            <BookOpen className="w-4 h-4" />
+            View Guide
           </Link>
         </div>
       </div>
 
       {isAdded && (
-        <div role="alert" className="alert alert-success">
+        <div role="alert" className="bg-green/10 border border-green/20 text-green rounded-xl p-4">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="h-6 w-6 shrink-0 stroke-current"
@@ -233,12 +231,12 @@ function RouteComponent() {
               d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
             />
           </svg>
-          <span>{successMessage}</span>
+          <span className="hm-text">{successMessage}</span>
         </div>
       )}
 
       {importError && (
-        <div role="alert" className="alert alert-error">
+        <div role="alert" className="bg-red/10 border border-red/20 text-red rounded-xl p-4">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="h-6 w-6 shrink-0 stroke-current"
@@ -252,27 +250,27 @@ function RouteComponent() {
               d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
             />
           </svg>
-          <span>{importError}</span>
+          <span className="hm-text">{importError}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6">
           <div>
-            <h1 className="label">Enter text label</h1>
+            <label className="block text-sm font-medium hm-text mb-2">Enter text label</label>
             <input
               type="text"
-              className="input input-bordered mb-2 w-full"
+              className="input input-bordered mb-2 w-full hm-surface-2 hm-border hm-text placeholder-white/50"
               placeholder="Enter label, eg. Paragraph about Climate Change etc.."
               {...register("label")}
             />
-            {errors.label && <p className="text-red-500">{errors.label.message}</p>}
+            {errors.label && <p className="text-red-400">{errors.label.message}</p>}
           </div>
 
           <div>
-            <h1 className="label">Select text type</h1>
+            <label className="block text-sm font-medium hm-text mb-2">Select text type</label>
             <select 
-              className="select select-bordered w-full"
+              className="select select-bordered w-full hm-surface-2 hm-border hm-text"
               {...register("type")}
             >
               <option value="paragraph">Paragraph</option>
@@ -281,14 +279,14 @@ function RouteComponent() {
               <option value="informal-letter">Informal Letter</option>
               <option value="others">Others</option>
             </select>
-            {errors.type && <p className="text-red-500">{errors.type.message}</p>}
+            {errors.type && <p className="text-red-400">{errors.type.message}</p>}
           </div>
 
           <div>
-            <h3 className="label label-text">Enter your custom text</h3>
+            <label className="block text-sm font-medium hm-text mb-2">Enter your custom text</label>
             <textarea
               placeholder="Enter your custom text eg, Climate change is caused by..."
-              className="textarea textarea-bordered w-full font-mono text-base"
+              className="textarea textarea-bordered w-full font-mono text-base hm-surface-2 hm-border hm-text placeholder-white/50"
               rows={12}
               cols={50}
               value={textValue}
@@ -336,10 +334,10 @@ function RouteComponent() {
               }}
               style={{ whiteSpace: 'pre-wrap' }} // Preserve whitespace and newlines
             />
-            {errors.text && <p className="text-red-500">{errors.text.message}</p>}
+            {errors.text && <p className="text-red-400">{errors.text.message}</p>}
           </div>
 
-          <button className="btn btn-success w-full mt-2" type="submit">
+          <button className="hm-btn-primary w-full mt-2" type="submit">
             Submit
           </button>
         </div>

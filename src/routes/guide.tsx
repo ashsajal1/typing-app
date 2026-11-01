@@ -43,23 +43,23 @@ Please format the response in Markdown`;
   };
 
   return (
-    <div className="min-h-screen w-screen overflow-hidden bg-base-100 flex items-start justify-center pt-8 relative">
+    <div className="min-h-screen w-screen overflow-hidden hm-surface flex items-start justify-center pt-12 relative">
       <div className="w-full max-w-2xl px-6 relative z-10">
-        <div className="text-center mb-6">
-          <h1 className="text-3xl font-bold text-base-content mb-2">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold hm-text mb-2">
             AI Content Generation Guide
           </h1>
-          <p className="text-base-content/70">
+          <p className="hm-text-muted">
             Learn how to create educational content with translations in
             Markdown format
           </p>
         </div>
 
-        <div className="card bg-base-200 shadow-xl">
-          <div className="card-body space-y-6">
+        <div className="hm-card shadow-xl">
+          <div className="space-y-6">
             {/* Interactive Prompt Section */}
             <div className="space-y-4">
-              <h2 className="card-title text-base-content">
+              <h2 className="text-xl font-bold hm-text">
                 Generate Your Prompt
               </h2>
               <div className="space-y-4">
@@ -67,13 +67,13 @@ Please format the response in Markdown`;
                   <input
                     type="text"
                     placeholder="Enter your topic (e.g., photosynthesis)"
-                    className="input input-bordered flex-1 bg-base-100 focus:outline-none focus:border-primary"
+                    className="input input-bordered flex-1 hm-surface-2 hm-border hm-text focus:outline-none focus:border-primary placeholder-white/50"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
                   />
                   <button
                     onClick={handleCopy}
-                    className="btn btn-primary gap-2"
+                    className="hm-btn-primary gap-2"
                     disabled={!topic}
                   >
                     {copied ? (
@@ -89,9 +89,9 @@ Please format the response in Markdown`;
                     )}
                   </button>
                 </div>
-                <div className="card bg-base-100">
-                  <div className="card-body p-4">
-                    <p className="text-base-content/80 font-mono text-sm whitespace-pre-wrap">
+                <div className="hm-surface-2 border hm-border rounded-xl p-4">
+                  <div className="space-y-3">
+                    <p className="hm-text font-mono text-sm whitespace-pre-wrap">
                       {prompt}
                     </p>
                   </div>
@@ -101,7 +101,7 @@ Please format the response in Markdown`;
 
             {/* How to Use Section */}
             <div className="space-y-4">
-              <h2 className="card-title text-base-content">How to Use</h2>
+              <h2 className="text-xl font-bold hm-text">How to Use</h2>
               <div className="space-y-3">
                 {[
                   "Enter your topic in the input field above",
@@ -110,10 +110,10 @@ Please format the response in Markdown`;
                   "The response will be formatted in Markdown with translations",
                 ].map((step, index) => (
                   <div key={index} className="flex items-start gap-3">
-                    <div className="badge badge-primary badge-lg w-6 h-6 flex items-center justify-center flex-shrink-0 mt-1">
+                    <div className="bg-primary/10 border hm-border rounded-full p-2 w-6 h-6 flex items-center justify-center flex-shrink-0 mt-1 text-primary">
                       {index + 1}
                     </div>
-                    <p className="text-base-content/80">{step}</p>
+                    <p className="hm-text">{step}</p>
                   </div>
                 ))}
               </div>
@@ -121,10 +121,10 @@ Please format the response in Markdown`;
 
             {/* Example Section */}
             <div className="space-y-4">
-              <h2 className="card-title text-base-content">Example Output</h2>
-              <div className="card bg-base-100">
-                <div className="card-body p-4">
-                  <pre className="text-base-content/80 font-mono text-sm whitespace-pre-wrap">
+              <h2 className="text-xl font-bold hm-text">Example Output</h2>
+              <div className="hm-surface-2 border hm-border rounded-xl p-4">
+                <div className="space-y-3">
+                  <pre className="hm-text font-mono text-sm whitespace-pre-wrap">
                     {`# Photosynthesis
 
 Photosynthesis is the [process](প্রক্রিয়া) by which plants [convert](রূপান্তর) light energy into chemical energy. During this [amazing](অসাধারণ) [process](প্রক্রিয়া), plants use [sunlight](সূর্যালোক), water, and carbon dioxide to [create](তৈরি) [glucose](গ্লুকোজ) and [oxygen](অক্সিজেন).
@@ -144,8 +144,8 @@ Photosynthesis is the [process](প্রক্রিয়া) by which plants 
 
             {/* Tips Section */}
             <div className="space-y-4">
-              <h2 className="card-title text-base-content">Tips</h2>
-              <ul className="list-disc list-inside space-y-2 text-base-content/80">
+              <h2 className="text-xl font-bold hm-text">Tips</h2>
+              <ul className="list-disc list-inside space-y-2 hm-text">
                 <li>Keep topics focused and specific for better results</li>
                 <li>
                   Common words like "the", "is", "and" won't have translations
@@ -159,16 +159,16 @@ Photosynthesis is the [process](প্রক্রিয়া) by which plants 
             </div>
 
             {/* Navigation Buttons */}
-            <div className="flex items-center gap-2 pt-4 border-t border-base-300">
+            <div className="flex items-center gap-2 pt-6 border-t hm-border">
               <button
                 onClick={() => history.back()}
-                className="btn btn-primary btn-outline"
+                className="hm-btn-outline"
               >
                 <ArrowLeft className="h-5 w-5" />
                 Back
               </button>
               <Link to="/">
-                <button className="btn btn-primary btn-outline">
+                <button className="hm-btn-outline">
                   <HomeIcon className="h-5 w-5" />
                   Go Home
                 </button>

@@ -71,13 +71,13 @@ function PracticeComponent() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => history.back()}
-                className="btn btn-success btn-outline"
+                className="hm-btn-outline"
               >
                 <ArrowLeft className="h-5 w-5" />
                 Back
               </button>
               <Link to="/">
-                <button className="btn btn-success btn-outline">
+                <button className="hm-btn-outline">
                   <HomeIcon className="h-5 w-5" />
                   Go Home
                 </button>
