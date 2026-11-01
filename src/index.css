@@ -48,6 +48,17 @@
   --kb-key-side: var(--fallback-b3, #d7dbe1);
 }
 
+/* True black keyboard in dark mode */
+[data-theme="dark"] {
+  --kb-case-top: #111;
+  --kb-case-bottom: #000;
+  --kb-case-base: #000;
+  --kb-plate: #0a0a0a;
+  --kb-key-top: #1a1a1a;
+  --kb-key-bottom: #0d0d0d;
+  --kb-key-side: #000;
+}
+
 /* A slab peeking out below the case, so the board sits on a lip. */
 .keyboard-case-base {
   fill: var(--kb-case-base);
