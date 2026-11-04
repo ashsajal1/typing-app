@@ -29,10 +29,7 @@ export default function Navbar() {
           </Link>
         </div>
         <div className="flex items-center gap-3">
-          <Link to="/lessons" className="hm-btn-outline hidden sm:inline-block flex items-center whitespace-nowrap">
-            <BookOpen size={16} strokeWidth={1.3} />
-            <span className="ml-1.5">Lessons</span>
-          </Link>
+          
           <ModeToggle />
           <LanguageSwitcher />
           <button className="md:hidden p-2 hm-text-muted hover:hm-text transition-colors" aria-label="Open menu">
