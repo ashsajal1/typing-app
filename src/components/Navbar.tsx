@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import ModeToggle from "./ModeToggle";
-import { Keyboard, BookOpen, Monitor } from "lucide-react";
+import { Keyboard, Monitor } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 

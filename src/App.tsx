@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { Clock, BookOpen, PlusCircle, PlayCircle, Save, Bookmark, Layers, Type } from "lucide-react";
 import { TOPIC_ICONS } from "./lib/constants";
 import { useTranslation } from "react-i18next";
+import HeroKeyboard from "./components/HeroKeyboard";
 
 const App = () => {
   const { t } = useTranslation();
@@ -75,32 +76,9 @@ const App = () => {
               </div>
             </div>
 
-            {/* Typing preview panel (right side, media role) */}
+            {/* Live keyboard demo (right side, media role) */}
             <div className="lg:col-span-6 mt-10 lg:mt-0">
-              <div className="hm-card p-0 overflow-hidden relative">
-                <div className="absolute inset-0 bg-black/40" />
-                <div className="relative p-6">
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                      <span className="text-xs font-medium hm-text">Live preview</span>
-                    </div>
-                    <span className="text-xs hm-text-muted">60s · physics</span>
-                  </div>
-                  <div className="text-center space-y-3">
-                    <div className="text-[clamp(1.25rem,4vw,1.75rem)] font-mono hm-text font-bold leading-tight">
-                      The quick brown fox jumps over the lazy dog
-                    </div>
-                    <div className="flex items-center justify-center gap-1 hm-text-muted">
-                      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-                        <div key={i} className="w-1 h-1 rounded-full hm-surface-2 animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} />
-                      ))}
-                    </div>
-                    <p className="text-xs hm-text-muted max-w-xs mx-auto">Start typing to begin the timer</p>
-                  </div>
-                </div>
-              </div>
-              <p className="mt-4 text-xs hm-text-muted text-center">Preview — click “Start practise” to begin a real session</p>
+              <HeroKeyboard />
             </div>
           </div>
         </div>
