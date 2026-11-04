@@ -5,6 +5,7 @@ export default {
   theme: {
     fontFamily: {
       sans: ["Ubuntu", "ui-sans-serif", "system-ui"],
+      mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
     },
     extend: {
       animation: {

@@ -9,6 +9,7 @@
 /* critique: no purple-to-blue gradient; no invented metrics or logo wall; all colour via tokens */
 
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 /* Design tokens (Hallmark Floor: every colour and font via token) */
 :root {
@@ -471,6 +472,22 @@ body {
 
 .hm-section {
   padding: 5rem 0;
+}
+
+/* Blinking insertion caret for the code practice editor. */
+.code-caret {
+  box-shadow: inset 2px 0 0 var(--hm-primary);
+  animation: code-caret-blink 1.1s steps(1) infinite;
+}
+@keyframes code-caret-blink {
+  50% {
+    box-shadow: inset 2px 0 0 transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-caret {
+    animation: none;
+  }
 }
 
 /* Theme-adaptive utilities (replace hardcoded bg-white / text-white / border-white) */

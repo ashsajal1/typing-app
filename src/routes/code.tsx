@@ -1,87 +1,121 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
+import { Clock } from 'lucide-react'
 import CodeTypingTest from '../components/CodeTypingTest'
 import { SEO } from '../components/SEO'
+import { CODE_LANGUAGES, CODE_PROBLEMS, type CodeLanguage } from '../lib/codeSamples'
 
 export const Route = createFileRoute('/code')({
   component: () => (
     <>
-      <SEO 
+      <SEO
         title="Code Practice"
-        description="Practice typing code snippets in various programming languages. Improve your coding speed and accuracy with our specialized code typing practice."
-        keywords={['code typing', 'programming practice', 'code snippets', 'coding speed', 'programming languages']}
+        description="Practice typing data structures and algorithms in JavaScript, Python and Java. Improve your coding speed and accuracy with real interview snippets."
+        keywords={['code typing', 'programming practice', 'code snippets', 'coding speed', 'dsa practice']}
       />
       <RouteComponent />
     </>
   ),
 })
 
-function RouteComponent() {
-  const [selectedLanguage, setSelectedLanguage] = useState('javascript')
-  const [selectedTime, setSelectedTime] = useState(60)
+const DURATIONS = [
+  { value: 30, label: '30s' },
+  { value: 60, label: '1m' },
+  { value: 120, label: '2m' },
+  { value: 300, label: '5m' },
+  { value: Infinity, label: '∞' },
+]
 
-  const codeExamples = {
-    javascript: `function calculateSum(numbers) {
-  return numbers.reduce((sum, num) => sum + num, 0);
+const DIFFICULTY_STYLES = {
+  Easy: 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400',
+  Medium: 'border-amber-500/30 bg-amber-500/15 text-amber-400',
+  Hard: 'border-red-500/30 bg-red-500/15 text-red-400',
 }
 
-const numbers = [1, 2, 3, 4, 5];
-const result = calculateSum(numbers);
-console.log(result); // Output: 15`,
-    python: `def calculate_sum(numbers):
-    return sum(numbers)
+function RouteComponent() {
+  const [problemId, setProblemId] = useState(CODE_PROBLEMS[0].id)
+  const [language, setLanguage] = useState<CodeLanguage>('javascript')
+  const [selectedTime, setSelectedTime] = useState(60)
 
-numbers = [1, 2, 3, 4, 5]
-result = calculate_sum(numbers)
-print(result)  # Output: 15`,
-    java: `public class Calculator {
-    public static int calculateSum(int[] numbers) {
-        int sum = 0;
-        for (int num : numbers) {
-            sum += num;
-        }
-        return sum;
-    }
-
-    public static void main(String[] args) {
-        int[] numbers = {1, 2, 3, 4, 5};
-        int result = calculateSum(numbers);
-        System.out.println(result); // Output: 15
-    }
-}`
-  }
+  const problem = CODE_PROBLEMS.find((entry) => entry.id === problemId) ?? CODE_PROBLEMS[0]
 
   return (
-    <div className="min-h-screen w-screen overflow-hidden hm-surface pt-12 relative">
-      <div className="w-full max-w-4xl mx-auto px-6 space-y-6 relative z-10">
-        <div className="flex gap-4">
-          <select 
-            value={selectedLanguage}
-            onChange={(e) => setSelectedLanguage(e.target.value)}
-            className="select select-bordered w-full hm-surface-2 hm-border hm-text"
-          >
-            <option value="javascript">JavaScript</option>
-            <option value="python">Python</option>
-            <option value="java">Java</option>
-          </select>
-          <select
-            value={selectedTime}
-            onChange={(e) => setSelectedTime(Number(e.target.value))}
-            className="select select-bordered w-full hm-surface-2 hm-border hm-text"
-          >
-            <option value={30}>30 seconds</option>
-            <option value={60}>1 minute</option>
-            <option value={120}>2 minutes</option>
-            <option value={300}>5 minutes</option>
-            <option value={Infinity}>No time limit</option>
-          </select>
+    <main className="flex h-[calc(100dvh-65px)] flex-col gap-3 overflow-hidden px-4 py-3 sm:px-8 sm:py-4">
+      <h1 className="sr-only">Code practice</h1>
+
+      <div className="flex shrink-0 flex-wrap items-center gap-2">
+        <select
+          value={problemId}
+          onChange={(event) => setProblemId(event.target.value)}
+          aria-label="DSA problem"
+          className="rounded-lg border hm-border hm-surface-2 hm-text px-3 py-1.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          {CODE_PROBLEMS.map((entry) => (
+            <option key={entry.id} value={entry.id}>{entry.title}</option>
+          ))}
+        </select>
+
+        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${DIFFICULTY_STYLES[problem.difficulty]}`}>
+          {problem.difficulty}
+        </span>
+
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div role="group" aria-label="Language" className="flex items-center gap-1 rounded-lg border hm-border hm-surface p-0.5">
+            {CODE_LANGUAGES.map((entry) => {
+              const isSelected = language === entry.id
+              return (
+                <button
+                  key={entry.id}
+                  type="button"
+                  onClick={() => setLanguage(entry.id)}
+                  aria-pressed={isSelected}
+                  className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+                    isSelected ? 'bg-primary text-white' : 'hm-text-muted hover:hm-surface-2 hover:hm-text'
+                  }`}
+                >
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: entry.color }}
+                    aria-hidden="true"
+                  />
+                  {entry.label}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <Clock size={14} className="hm-text-muted" aria-hidden="true" />
+            <div role="group" aria-label="Duration" className="flex items-center gap-0.5">
+              {DURATIONS.map((duration) => {
+                const isSelected = selectedTime === duration.value
+                return (
+                  <button
+                    key={duration.label}
+                    type="button"
+                    onClick={() => setSelectedTime(duration.value)}
+                    aria-pressed={isSelected}
+                    className={`rounded-md px-2 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+                      isSelected ? 'bg-primary text-white' : 'hm-text-muted hover:hm-surface-2 hover:hm-text'
+                    }`}
+                  >
+                    {duration.label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
         </div>
-        <CodeTypingTest 
-          text={codeExamples[selectedLanguage as keyof typeof codeExamples]} 
+      </div>
+
+      <div className="min-h-0 flex-1">
+        <CodeTypingTest
+          key={`${problem.id}-${language}`}
+          text={problem.snippets[language]}
           eclipsedTime={selectedTime}
-          language={selectedLanguage}
+          language={language}
         />
       </div>
-    </div>
+    </main>
   )
 }

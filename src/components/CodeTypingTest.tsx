@@ -1,13 +1,25 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AlertTriangle, Keyboard } from 'lucide-react'
 import Result from './Result'
+import { tokenizeCode, TOKEN_COLORS } from '../lib/codeHighlight'
+import { CODE_LANGUAGES, type CodeLanguage } from '../lib/codeSamples'
 
 interface CodeTypingTestProps {
   text: string
   eclipsedTime: number
-  language: string
+  language: CodeLanguage
 }
 
-export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestProps) {
+function Stat({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="px-4 py-2.5">
+      <div className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">{label}</div>
+      <div className="mt-0.5 font-mono text-lg font-semibold text-gray-100">{value}</div>
+    </div>
+  )
+}
+
+export default function CodeTypingTest({ text, eclipsedTime, language }: CodeTypingTestProps) {
   const [userInput, setUserInput] = useState('')
   const [timer, setTimer] = useState(0)
   const [isStarted, setIsStarted] = useState(false)
@@ -19,12 +31,46 @@ export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestPro
   const [totalKeystrokes, setTotalKeystrokes] = useState(0)
   const [hasMistake, setHasMistake] = useState(false)
   const [showMistakeAlert, setShowMistakeAlert] = useState(false)
-  const [currentLine, setCurrentLine] = useState(1)
-  const [currentColumn, setCurrentColumn] = useState(0)
 
-  // Split text into lines for line numbers
-  const lines = text.split('\n')
-  const maxLineNumberWidth = lines.length.toString().length
+  const codeRef = useRef<HTMLDivElement>(null)
+  const activeLineRef = useRef<HTMLDivElement>(null)
+
+  const tokenKinds = useMemo(() => tokenizeCode(text, language), [text, language])
+
+  // Each line keeps its start offset in the source so the caret can be mapped
+  // back onto a single character.
+  const lineData = useMemo(() => {
+    let offset = 0
+    return text.split('\n').map((line) => {
+      const start = offset
+      offset += line.length + '\n'.length
+      return { line, start }
+    })
+  }, [text])
+
+  const caretIndex = userInput.length
+  const currentLine = userInput.split('\n').length
+  const currentColumn = caretIndex - (userInput.lastIndexOf('\n') + 1)
+  const percent = text.length ? Math.min(100, Math.round((caretIndex / text.length) * 100)) : 0
+  const timePercent = Number.isFinite(eclipsedTime) && eclipsedTime > 0
+    ? Math.min(100, (timer / eclipsedTime) * 100)
+    : 0
+  const fileName = CODE_LANGUAGES.find((entry) => entry.id === language)?.file ?? 'snippet.txt'
+
+  // Keep the line being typed in view, so pressing Enter visibly moves down
+  // even when the snippet is taller than the editor.
+  useEffect(() => {
+    const container = codeRef.current
+    const line = activeLineRef.current
+    if (!container || !line) return
+    const top = line.offsetTop
+    const bottom = top + line.offsetHeight
+    if (top < container.scrollTop) {
+      container.scrollTop = top
+    } else if (bottom > container.scrollTop + container.clientHeight) {
+      container.scrollTop = bottom - container.clientHeight
+    }
+  }, [currentLine, caretIndex])
 
   const handleSubmit = useCallback(() => {
     if (!isStarted) {
@@ -37,7 +83,7 @@ export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestPro
     )
     setWpm(Number.isFinite(wordPerMinute) ? wordPerMinute : 0)
 
-    const finalAccuracy = totalKeystrokes > 0 ? 
+    const finalAccuracy = totalKeystrokes > 0 ?
       Math.round(((totalKeystrokes - mistakes) / totalKeystrokes) * 100) : 0
     setAccuracy(Number.isFinite(finalAccuracy) ? finalAccuracy : 0)
 
@@ -57,8 +103,6 @@ export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestPro
       setTotalKeystrokes(0)
       setHasMistake(false)
       setShowMistakeAlert(false)
-      setCurrentLine(1)
-      setCurrentColumn(0)
       return
     }
 
@@ -85,7 +129,6 @@ export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestPro
     if (event.key === 'Tab') {
       event.preventDefault()
       setUserInput(prev => prev + '    ') // Add 4 spaces for tab
-      setCurrentColumn(prev => prev + 4)
       return
     }
 
@@ -99,8 +142,6 @@ export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestPro
           setShowMistakeAlert(true)
           setTimeout(() => setShowMistakeAlert(false), 2000)
         }
-        setCurrentLine(prev => prev + 1)
-        setCurrentColumn(0)
         setTotalKeystrokes(prev => prev + 1)
         return newInput
       })
@@ -114,23 +155,12 @@ export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestPro
           setHasMistake(false)
           setShowMistakeAlert(false)
         }
-        
-        // Update line and column for backspace
-        if (newInput.endsWith('\n')) {
-          const lastNewLineIndex = newInput.lastIndexOf('\n')
-          const lastLine = newInput.slice(lastNewLineIndex + 1)
-          setCurrentLine(prev => prev - 1)
-          setCurrentColumn(lastLine.length)
-        } else {
-          setCurrentColumn(prev => prev - 1)
-        }
-        
         return newInput
       })
     } else {
       // Get the actual character to type
       let charToType = event.key
-      
+
       // Handle special cases
       if (event.key === ' ') {
         charToType = ' '
@@ -151,7 +181,6 @@ export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestPro
           setTimeout(() => setShowMistakeAlert(false), 2000)
         }
 
-        setCurrentColumn(prev => prev + 1)
         setTotalKeystrokes(prev => prev + 1)
         return newInput
       })
@@ -181,7 +210,7 @@ export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestPro
       setWpm(currentWpm)
       setWpmHistory(prev => [...prev, currentWpm])
 
-      const accuracy = totalKeystrokes > 0 ? 
+      const accuracy = totalKeystrokes > 0 ?
         Math.round(((totalKeystrokes - mistakes) / totalKeystrokes) * 100) : 0
       setAccuracy(Number.isFinite(accuracy) ? accuracy : 0)
     }
@@ -196,11 +225,11 @@ export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestPro
 
   if (isSubmitted) {
     return (
-      <div className="space-y-4">
-        <Result 
-          wpm={wpm} 
-          accuracy={accuracy} 
-          wpmHistory={wpmHistory} 
+      <div className="h-full overflow-y-auto">
+        <Result
+          wpm={wpm}
+          accuracy={accuracy}
+          wpmHistory={wpmHistory}
           currentErrorMap={new Map()}
           currentTotalErrors={mistakes}
         />
@@ -209,102 +238,127 @@ export default function CodeTypingTest({ text, eclipsedTime }: CodeTypingTestPro
   }
 
   return (
-    <div className="relative">
-      {/* Progress bar */}
-      {eclipsedTime !== Infinity && (
-        <progress
-          className="progress progress-success w-full mb-4"
-          value={timer}
-          max={eclipsedTime}
-        />
-      )}
-
+    <div className="relative flex h-full min-h-0 flex-col">
       {/* Mistake Alert */}
       {showMistakeAlert && (
-        <div className="fixed top-4 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-fade-in">
-          Fix the mistake before continuing!
+        <div className="fixed top-20 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-red-400/40 bg-red-500 px-4 py-2 text-sm font-medium text-white shadow-lg animate-fade-in">
+          <AlertTriangle size={16} aria-hidden="true" />
+          Fix the mistake before continuing
         </div>
       )}
 
-      {/* Code editor view */}
-      <div className="grid grid-cols-[auto_1fr] gap-4 bg-[#1e1e1e] rounded-lg overflow-hidden">
-        {/* Line numbers */}
-        <div className="select-none text-right pr-4 text-gray-500 dark:text-gray-400 font-mono bg-[#252526] py-4">
-          {lines.map((_, index) => (
-            <div 
-              key={index}
-              className={`h-6 leading-6 ${currentLine === index + 1 ? 'text-blue-500 font-bold' : ''}`}
-            >
-              {(index + 1).toString().padStart(maxLineNumberWidth, ' ')}
+      {/* Code editor */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0d1117] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
+        {/* Window chrome */}
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#161b22] px-4 py-2.5">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex shrink-0 gap-1.5" aria-hidden="true">
+              <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+              <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+              <span className="h-3 w-3 rounded-full bg-[#28c840]" />
             </div>
-          ))}
-        </div>
-
-        {/* Code content */}
-        <div className="relative py-4">
-          <div className="font-mono whitespace-pre-wrap break-all text-base leading-6">
-            {text.split('').map((char, index) => {
-              const userChar = userInput[index]
-              const isCorrect = userChar === char
-              const isIncorrect = userChar && !isCorrect
-              const isCurrent = index === userInput.length
-              const isTyped = index < userInput.length
-              const isWhitespace = char === ' ' || char === '\t' || char === '\n'
-
-              return (
-                <span
-                  key={index}
-                  className={`
-                    ${isTyped ? (
-                      isCorrect ? "text-green-500" : 
-                      isIncorrect ? (
-                        isWhitespace ? "bg-red-500/30" : "text-red-500"
-                      ) : ""
-                    ) : "text-gray-500"}
-                    ${isCurrent ? "bg-blue-500/20" : ""}
-                    ${isWhitespace ? "whitespace-pre" : ""}
-                  `}
-                >
-                  {char}
-                </span>
-              )
-            })}
+            <span className="truncate font-mono text-xs text-gray-400">{fileName}</span>
+          </div>
+          <div className="flex shrink-0 items-center gap-3 font-mono text-[11px] text-gray-500">
+            <span>Ln {currentLine}, Col {currentColumn + 1}</span>
+            <span className="hidden sm:inline">{percent}%</span>
           </div>
         </div>
+
+        {/* Timer progress */}
+        {eclipsedTime !== Infinity && (
+          <div className="h-1 w-full shrink-0 bg-white/5">
+            <div
+              className="h-full bg-primary transition-[width] duration-500 ease-linear"
+              style={{ width: `${timePercent}%` }}
+            />
+          </div>
+        )}
+
+        <div
+          ref={codeRef}
+          className="relative min-h-0 flex-1 overflow-y-auto py-3 font-mono text-[15px] leading-7 sm:text-[17px] sm:leading-8"
+        >
+          {lineData.map(({ line, start }, lineIndex) => {
+            const isActiveLine = lineIndex === currentLine - 1
+
+            return (
+              <div
+                key={lineIndex}
+                ref={isActiveLine ? activeLineRef : undefined}
+                className={`flex transition-colors ${isActiveLine ? 'bg-white/[0.04]' : ''}`}
+              >
+                <span
+                  className={`w-12 shrink-0 select-none pr-4 text-right tabular-nums sm:w-14 ${
+                    isActiveLine ? 'text-primary' : 'text-gray-600'
+                  }`}
+                >
+                  {lineIndex + 1}
+                </span>
+                <span className="min-w-0 flex-1 whitespace-pre-wrap break-words pr-5">
+                  {[...line].map((char, i) => {
+                    const index = start + i
+                    const typed = index < caretIndex
+                    const isIncorrect = typed && userInput[index] !== char
+                    const isCurrent = index === caretIndex
+                    const color = isIncorrect ? '#f87171' : TOKEN_COLORS[tokenKinds[index] ?? 'plain']
+
+                    return (
+                      <span
+                        key={i}
+                        style={{ color }}
+                        className={`${
+                          isIncorrect
+                            ? 'rounded-[2px] bg-red-500/20'
+                            : typed
+                              ? ''
+                              : 'opacity-40'
+                        } ${isCurrent ? 'code-caret rounded-[2px] bg-primary/15' : ''}`}
+                      >
+                        {char}
+                      </span>
+                    )
+                  })}
+                  {caretIndex === start + line.length && (
+                    <span className="code-caret -ml-px">&nbsp;</span>
+                  )}
+                </span>
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Live stats */}
+        <div className="grid shrink-0 grid-cols-2 divide-x divide-white/5 border-t border-white/10 bg-[#161b22] sm:grid-cols-4">
+          <Stat label="WPM" value={wpm} />
+          <Stat label="Accuracy" value={`${accuracy}%`} />
+          <Stat label="Time" value={`${timer}s${Number.isFinite(eclipsedTime) ? ` / ${eclipsedTime}s` : ''}`} />
+          <Stat label="Progress" value={`${percent}%`} />
+        </div>
       </div>
 
-      {/* Stats */}
-      <div className="mt-4 flex gap-4 text-sm text-gray-600 dark:text-gray-400">
-        <div>WPM: {wpm}</div>
-        <div>Accuracy: {accuracy}%</div>
-        <div>Time: {timer}s</div>
-        <div>Line: {currentLine}, Col: {currentColumn}</div>
-      </div>
-
-      {/* Instructions */}
+      {/* Start hint */}
       {!isStarted && (
-        <div className="absolute top-0 left-0 right-0 bottom-0 flex items-start justify-center bg-base-100/60 dark:bg-gray-900/70 backdrop-blur-[1px] rounded z-10">
-          <div className="text-center space-y-4 mt-12">
-            <p className="text-2xl text-success font-medium">
-              Start typing to begin the test
-            </p>
-            <div className="flex items-center justify-center gap-2 text-base-content/70">
-              <kbd className="kbd kbd-sm">⌨️</kbd>
-              <span>Press any key to start</span>
+        <div className="absolute inset-0 z-10 grid place-items-center rounded-xl bg-[#0d1117]/70 px-6 backdrop-blur-[1.5px]">
+          <div className="text-center">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5">
+              <Keyboard size={22} className="text-primary" aria-hidden="true" />
             </div>
-            <div className="flex items-center justify-center gap-4 text-sm text-base-content/60">
-              <div className="flex items-center gap-1">
-                <kbd className="kbd kbd-xs">Esc</kbd>
-                <span>Reset</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <kbd className="kbd kbd-xs">Enter</kbd>
-                <span>Finish</span>
-              </div>
+            <p className="text-xl font-semibold text-gray-100">Start typing to begin</p>
+            <p className="mt-1 text-sm text-gray-400">Your timer starts with the first keystroke.</p>
+            <div className="mt-5 flex items-center justify-center gap-4 text-xs text-gray-500">
+              <span className="flex items-center gap-1.5">
+                <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-gray-300">Esc</kbd>
+                reset
+              </span>
+              <span className="flex items-center gap-1.5">
+                <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-gray-300">Tab</kbd>
+                4 spaces
+              </span>
             </div>
           </div>
         </div>
       )}
     </div>
   )
-} 
+}

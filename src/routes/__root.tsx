@@ -10,6 +10,7 @@ const FOCUS_ROUTES = ['/practice']
 function RootLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const isLessonSession = /^\/lessons\/[^/]+/.test(pathname)
+  const isCodePage = pathname.startsWith('/code')
   const isTypingPage = isLessonSession || FOCUS_ROUTES.some((route) => pathname.startsWith(route))
 
   return (
@@ -17,7 +18,7 @@ function RootLayout() {
       <div className="overflow-x-hidden">
         {!isTypingPage && <Navbar />}
         <Outlet />
-        {!isLessonSession && <Footer />}
+        {!isLessonSession && !isCodePage && <Footer />}
         {/* <TanStackRouterDevtools /> */}
       </div>
     </HelmetProvider>
