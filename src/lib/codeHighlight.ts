@@ -27,15 +27,24 @@ const KEYWORDS: Record<CodeLanguage, Set<string>> = {
     'break', 'continue', 'try', 'except', 'finally', 'raise', 'yield', 'global', 'nonlocal',
     'assert', 'del', 'async', 'await',
   ]),
-  java: new Set([
-    'class', 'interface', 'enum', 'public', 'private', 'protected', 'static', 'final', 'void',
-    'int', 'long', 'double', 'float', 'boolean', 'char', 'byte', 'short', 'new', 'return',
-    'if', 'else', 'for', 'while', 'do', 'break', 'continue', 'switch', 'case', 'default',
-    'extends', 'implements', 'import', 'package', 'this', 'super', 'null', 'true', 'false',
-    'try', 'catch', 'finally', 'throw', 'throws', 'instanceof', 'abstract', 'synchronized',
+  cpp: new Set([
+    'auto', 'bool', 'break', 'case', 'catch', 'char', 'class', 'const', 'constexpr', 'continue',
+    'default', 'delete', 'do', 'double', 'else', 'enum', 'explicit', 'extern', 'false', 'float',
+    'for', 'friend', 'if', 'inline', 'int', 'long', 'namespace', 'new', 'nullptr', 'operator',
+    'private', 'protected', 'public', 'return', 'short', 'signed', 'sizeof', 'static', 'struct',
+    'switch', 'template', 'this', 'throw', 'true', 'try', 'typedef', 'typename', 'union',
+    'unsigned', 'using', 'virtual', 'void', 'volatile', 'while',
   ]),
 }
 
+const BUILTIN_TYPES: Record<CodeLanguage, Set<string>> = {
+  javascript: new Set(['Map', 'Set', 'Array', 'Object', 'Promise', 'Infinity']),
+  python: new Set(['int', 'float', 'str', 'list', 'dict', 'set', 'tuple', 'bool']),
+  cpp: new Set([
+    'vector', 'string', 'unordered_map', 'unordered_set', 'map', 'set', 'pair', 'size_t',
+    'ListNode', 'TreeNode', 'INT_MAX',
+  ]),
+}
 const ID_START = /[A-Za-z_$]/
 const ID_PART = /[A-Za-z0-9_$]/
 const DIGIT = /[0-9]/
@@ -49,6 +58,7 @@ const OPERATORS = new Set([...'+-*/%=<>!&|^~?:.,;(){}[]'])
 export function tokenizeCode(code: string, language: CodeLanguage): TokenKind[] {
   const kinds: TokenKind[] = new Array(code.length).fill('plain')
   const keywords = KEYWORDS[language]
+  const types = BUILTIN_TYPES[language]
   const lineComment = language === 'python' ? '#' : '//'
   let i = 0
 
@@ -106,6 +116,8 @@ export function tokenizeCode(code: string, language: CodeLanguage): TokenKind[] 
       let kind: TokenKind = 'plain'
       if (keywords.has(word)) {
         kind = 'keyword'
+      } else if (types.has(word)) {
+        kind = 'type'
       } else {
         let lookahead = i
         while (lookahead < code.length && code[lookahead] === ' ') lookahead += 1

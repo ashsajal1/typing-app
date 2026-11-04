@@ -10,7 +10,7 @@ export const Route = createFileRoute('/code')({
     <>
       <SEO
         title="Code Practice"
-        description="Practice typing data structures and algorithms in JavaScript, Python and Java. Improve your coding speed and accuracy with real interview snippets."
+        description="Practice typing data structures and algorithms in JavaScript, Python and C++. Improve your coding speed and accuracy with real interview snippets."
         keywords={['code typing', 'programming practice', 'code snippets', 'coding speed', 'dsa practice']}
       />
       <RouteComponent />
