@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
-import { Clock } from 'lucide-react'
 import CodeTypingTest from '../components/CodeTypingTest'
 import { SEO } from '../components/SEO'
 import { CODE_LANGUAGES, CODE_PROBLEMS, type CodeLanguage } from '../lib/codeSamples'
@@ -18,14 +17,6 @@ export const Route = createFileRoute('/code')({
   ),
 })
 
-const DURATIONS = [
-  { value: 30, label: '30s' },
-  { value: 60, label: '1m' },
-  { value: 120, label: '2m' },
-  { value: 300, label: '5m' },
-  { value: Infinity, label: '∞' },
-]
-
 const DIFFICULTY_STYLES = {
   Easy: 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400',
   Medium: 'border-amber-500/30 bg-amber-500/15 text-amber-400',
@@ -35,7 +26,6 @@ const DIFFICULTY_STYLES = {
 function RouteComponent() {
   const [problemId, setProblemId] = useState(CODE_PROBLEMS[0].id)
   const [language, setLanguage] = useState<CodeLanguage>('javascript')
-  const [selectedTime, setSelectedTime] = useState(60)
 
   const problem = CODE_PROBLEMS.find((entry) => entry.id === problemId) ?? CODE_PROBLEMS[0]
 
@@ -83,28 +73,6 @@ function RouteComponent() {
               )
             })}
           </div>
-
-          <div className="flex items-center gap-1.5">
-            <Clock size={14} className="hm-text-muted" aria-hidden="true" />
-            <div role="group" aria-label="Duration" className="flex items-center gap-0.5">
-              {DURATIONS.map((duration) => {
-                const isSelected = selectedTime === duration.value
-                return (
-                  <button
-                    key={duration.label}
-                    type="button"
-                    onClick={() => setSelectedTime(duration.value)}
-                    aria-pressed={isSelected}
-                    className={`rounded-md px-2 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
-                      isSelected ? 'bg-primary text-white' : 'hm-text-muted hover:hm-surface-2 hover:hm-text'
-                    }`}
-                  >
-                    {duration.label}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
         </div>
       </div>
 
@@ -112,7 +80,6 @@ function RouteComponent() {
         <CodeTypingTest
           key={`${problem.id}-${language}`}
           text={problem.snippets[language]}
-          eclipsedTime={selectedTime}
           language={language}
         />
       </div>

@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AlertTriangle, Keyboard } from 'lucide-react'
+import { AlertTriangle } from 'lucide-react'
 import Result from './Result'
 import { tokenizeCode, TOKEN_COLORS } from '../lib/codeHighlight'
 import { CODE_LANGUAGES, type CodeLanguage } from '../lib/codeSamples'
 
 interface CodeTypingTestProps {
   text: string
-  eclipsedTime: number
   language: CodeLanguage
 }
 
@@ -19,7 +18,7 @@ function Stat({ label, value }: { label: string; value: string | number }) {
   )
 }
 
-export default function CodeTypingTest({ text, eclipsedTime, language }: CodeTypingTestProps) {
+export default function CodeTypingTest({ text, language }: CodeTypingTestProps) {
   const [userInput, setUserInput] = useState('')
   const [timer, setTimer] = useState(0)
   const [isStarted, setIsStarted] = useState(false)
@@ -52,9 +51,6 @@ export default function CodeTypingTest({ text, eclipsedTime, language }: CodeTyp
   const currentLine = userInput.split('\n').length
   const currentColumn = caretIndex - (userInput.lastIndexOf('\n') + 1)
   const percent = text.length ? Math.min(100, Math.round((caretIndex / text.length) * 100)) : 0
-  const timePercent = Number.isFinite(eclipsedTime) && eclipsedTime > 0
-    ? Math.min(100, (timer / eclipsedTime) * 100)
-    : 0
   const fileName = CODE_LANGUAGES.find((entry) => entry.id === language)?.file ?? 'snippet.txt'
 
   // Keep the line being typed in view, so pressing Enter visibly moves down
@@ -217,11 +213,10 @@ export default function CodeTypingTest({ text, eclipsedTime, language }: CodeTyp
   }, [timer, userInput, isStarted, isSubmitted, mistakes, totalKeystrokes])
 
   useEffect(() => {
-    if (!(eclipsedTime === 0) && timer === eclipsedTime) {
+    if (isStarted && !isSubmitted && text.length > 0 && userInput.length >= text.length) {
       handleSubmit()
-      setIsSubmitted(true)
     }
-  }, [eclipsedTime, handleSubmit, timer])
+  }, [handleSubmit, isStarted, isSubmitted, text.length, userInput.length])
 
   if (isSubmitted) {
     return (
@@ -264,16 +259,6 @@ export default function CodeTypingTest({ text, eclipsedTime, language }: CodeTyp
             <span className="hidden sm:inline">{percent}%</span>
           </div>
         </div>
-
-        {/* Timer progress */}
-        {eclipsedTime !== Infinity && (
-          <div className="h-1 w-full shrink-0 bg-white/5">
-            <div
-              className="h-full bg-primary transition-[width] duration-500 ease-linear"
-              style={{ width: `${timePercent}%` }}
-            />
-          </div>
-        )}
 
         <div
           ref={codeRef}
@@ -329,36 +314,12 @@ export default function CodeTypingTest({ text, eclipsedTime, language }: CodeTyp
         </div>
 
         {/* Live stats */}
-        <div className="grid shrink-0 grid-cols-2 divide-x divide-white/5 border-t border-white/10 bg-[#161b22] sm:grid-cols-4">
+        <div className="grid shrink-0 grid-cols-2 divide-x divide-white/5 border-t border-white/10 bg-[#161b22] sm:grid-cols-3">
           <Stat label="WPM" value={wpm} />
           <Stat label="Accuracy" value={`${accuracy}%`} />
-          <Stat label="Time" value={`${timer}s${Number.isFinite(eclipsedTime) ? ` / ${eclipsedTime}s` : ''}`} />
           <Stat label="Progress" value={`${percent}%`} />
         </div>
       </div>
-
-      {/* Start hint */}
-      {!isStarted && (
-        <div className="absolute inset-0 z-10 grid place-items-center rounded-xl bg-[#0d1117]/70 px-6 backdrop-blur-[1.5px]">
-          <div className="text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5">
-              <Keyboard size={22} className="text-primary" aria-hidden="true" />
-            </div>
-            <p className="text-xl font-semibold text-gray-100">Start typing to begin</p>
-            <p className="mt-1 text-sm text-gray-400">Your timer starts with the first keystroke.</p>
-            <div className="mt-5 flex items-center justify-center gap-4 text-xs text-gray-500">
-              <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-gray-300">Esc</kbd>
-                reset
-              </span>
-              <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-gray-300">Tab</kbd>
-                4 spaces
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }
